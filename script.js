@@ -1046,3 +1046,101 @@ document.addEventListener('DOMContentLoaded', function () {
 
   console.log('📞 Contact section loaded successfully!');
 });
+// ============================================================
+// DISCOVER STYLE - Navigation & Scroll Functionality
+// ============================================================
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    // ----- Smooth Scroll to Discover Style Section -----
+    function scrollToDiscoverStyle(e) {
+        if (e) e.preventDefault();
+        
+        const target = document.getElementById('discover-style');
+        if (!target) {
+            console.warn('⚠️ Discover Style section not found');
+            return;
+        }
+        
+        // Get navbar height for offset
+        const navbar = document.querySelector('.navbar');
+        const navbarHeight = navbar ? navbar.offsetHeight : 80;
+        
+        // Calculate target position with offset
+        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 10;
+        
+        // Smooth scroll
+        window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+        });
+        
+        console.log('📍 Scrolled to Discover Style section');
+    }
+
+    // ----- Navigation Link -----
+    const navLink = document.querySelector('a[href="#discover-style"]');
+    if (navLink) {
+        navLink.addEventListener('click', scrollToDiscoverStyle);
+        console.log('✅ Navigation "Discover Style" linked');
+    } else {
+        console.log('⚠️ Navigation "Discover Style" link not found');
+    }
+
+    // ----- Hero Button -----
+    const heroBtn = document.querySelector('.btn-tertiary[href="#discover-style"]');
+    if (heroBtn) {
+        heroBtn.addEventListener('click', scrollToDiscoverStyle);
+        console.log('✅ Hero "Discover Your Artistic Style" button linked');
+    } else {
+        // Try to find by text content
+        const allButtons = document.querySelectorAll('.btn-tertiary, .hero-btn, a[href*="discover"]');
+        let found = false;
+        allButtons.forEach(btn => {
+            if (btn.textContent.includes('Discover Your Artistic Style') || 
+                btn.textContent.includes('Artistic Style') ||
+                btn.getAttribute('href') === '#discover-style') {
+                btn.addEventListener('click', scrollToDiscoverStyle);
+                found = true;
+                console.log('✅ Hero button linked (alternative selector)');
+            }
+        });
+        if (!found) {
+            console.log('⚠️ Hero "Discover Your Artistic Style" button not found');
+        }
+    }
+
+    // ----- Active Navigation Link Highlight -----
+    function updateActiveLink() {
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        
+        if (!sections.length || !navLinks.length) return;
+        
+        const navbar = document.querySelector('.navbar');
+        const navbarHeight = navbar ? navbar.offsetHeight : 80;
+        let currentSection = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - navbarHeight - 30;
+            const sectionBottom = sectionTop + section.offsetHeight;
+            
+            if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+                currentSection = section.getAttribute('id');
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentSection}`) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    // Update active link on scroll
+    window.addEventListener('scroll', updateActiveLink);
+    updateActiveLink();
+
+    console.log('✨ Discover Style navigation initialized successfully!');
+});
