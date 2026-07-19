@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Workshop | Athar Creative Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: #fcf8f0;
+            color: #4d3e32;
+            min-height: 100vh;
+        }
+
+        .booking-nav {
+            background: rgba(255, 252, 248, 0.96);
+            backdrop-filter: blur(16px);
+            padding: 16px 24px;
+            border-bottom: 1px solid #f0e6da;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .booking-nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .booking-nav-logo {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #4d3e32;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .booking-nav-logo span {
+            color: #b8a28c;
+        }
+
+        .booking-nav-back {
+            color: #7a6a5a;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .booking-nav-back:hover {
+            color: #4d3e32;
+        }
+
+        .booking-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .booking-header h1 {
+            font-size: 3rem;
+            font-weight: 400;
+            color: #4d3e32;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .booking-header h1 span {
+            font-weight: 600;
+            color: #8f7a66;
+        }
+
+        .booking-header p {
+            font-size: 1.15rem;
+            color: #7a6a5a;
+            font-weight: 300;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .booking-form-card {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 40px 36px;
+            border: 1px solid #f0e6da;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.02);
+        }
+
+        .booking-form-title {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #4d3e32;
+            margin-bottom: 28px;
+            letter-spacing: -0.3px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #4d3e32;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e6dbcf;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: #fcf9f5;
+            transition: all 0.3s ease;
+            color: #4d3e32;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #b8a28c;
+            background: #fffcf8;
+            box-shadow: 0 0 0 4px rgba(184, 162, 140, 0.08);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #b8a7a0;
+            font-weight: 300;
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23b8a28c' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            cursor: pointer;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .booking-summary-card {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 40px 32px;
+            border: 1px solid #f0e6da;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-title {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #4d3e32;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #f3ede5;
+        }
+
+        .summary-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: #7a6a5a;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .summary-value {
+            color: #4d3e32;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .summary-total {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 2px solid #e6dbcf;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+        }
+
+        .summary-total .summary-label {
+            font-weight: 500;
+            color: #4d3e32;
+        }
+
+        .summary-total .summary-value {
+            font-weight: 600;
+            color: #8f7a66;
+            font-size: 1.2rem;
+        }
+
+        .btn-reserve {
+            width: 100%;
+            background: linear-gradient(135deg, #e4d5c4, #dacfc1);
+            border: none;
+            padding: 18px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #3f332a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #dacfc1;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-reserve:hover {
+            background: linear-gradient(135deg, #d4c2b0, #c9b7a5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(184, 162, 140, 0.2);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px 20px;
+            text-align: center;
+            border: 1px solid #f0e6da;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-card h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #4d3e32;
+        }
+
+        .feature-card p {
+            font-size: 0.8rem;
+            color: #7a6a5a;
+            font-weight: 300;
+            margin-top: 4px;
+        }
+
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 25, 20, 0.7);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 24px;
+        }
+
+        .popup-overlay.active {
+            display: flex;
+        }
+
+        .popup-modal {
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 50px 44px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            animation: popupScale 0.5s ease;
+            border: 1px solid #f0e6da;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.08);
+        }
+
+        @keyframes popupScale {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .popup-icon {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+        }
+
+        .popup-modal h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #4d3e32;
+            margin-bottom: 12px;
+        }
+
+        .popup-modal h2 span {
+            font-weight: 600;
+            color: #8f7a66;
+        }
+
+        .popup-modal p {
+            color: #7a6a5a;
+            font-size: 1rem;
+            line-height: 1.7;
+            font-weight: 300;
+            margin-bottom: 28px;
+        }
+
+        .popup-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .popup-btn {
+            padding: 14px 32px;
+            border-radius: 60px;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .popup-btn-primary {
+            background: linear-gradient(135deg, #e4d5c4, #dacfc1);
+            color: #3f332a;
+            border: 1px solid #dacfc1;
+        }
+
+        .popup-btn-primary:hover {
+            background: linear-gradient(135deg, #d4c2b0, #c9b7a5);
+            transform: translateY(-2px);
+        }
+
+        .popup-btn-secondary {
+            background: transparent;
+            color: #4d3e32;
+            border: 1px solid #dacfc1;
+        }
+
+        .popup-btn-secondary:hover {
+            background: #f3ede5;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 1024px) {
+            .booking-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .booking-summary-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .booking-header h1 {
+                font-size: 2.2rem;
+            }
+            .booking-form-card {
+                padding: 28px 20px;
+            }
+            .booking-summary-card {
+                padding: 28px 20px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .popup-modal {
+                padding: 36px 24px;
+            }
+            .popup-modal h2 {
+                font-size: 1.4rem;
+            }
+            .popup-buttons {
+                flex-direction: column;
+            }
+            .popup-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .booking-header h1 {
+                font-size: 1.8rem;
+            }
+            .booking-nav-logo {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="booking-nav">
+        <div class="booking-nav-container">
+            <a href="index.html" class="booking-nav-logo">
+                <span>✦</span> Athar Creative
+            </a>
+            <a href="index.html" class="booking-nav-back">
+                ← Back to Home
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="booking-page">
+
+        <!-- Header -->
+        <div class="booking-header">
+            <h1>Reserve Your <span>Creative Experience</span></h1>
+            <p>Your next favorite memory starts here. Choose the workshop that inspires you and let your creativity lead the way.</p>
+        </div>
+
+        <!-- Grid -->
+        <div class="booking-grid">
+
+            <!-- Form -->
+            <div class="booking-form-card">
+                <h2 class="booking-form-title">📋 Your Details</h2>
+
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workshop">Choose Workshop</label>
+                        <select id="workshop" required>
+                            <option value="">Select a workshop</option>
+                            <option value="Acrylic Painting" data-price="150">Acrylic Painting Workshop</option>
+                            <option value="Watercolor" data-price="110">Watercolor Workshop</option>
+                            <option value="Resin Art" data-price="150">Resin Art Workshop</option>
+                            <option value="Pottery" data-price="180">Pottery Workshop</option>
+                            <option value="Candle Making" data-price="130">Candle Making Workshop</option>
+                            <option value="Calligraphy" data-price="100">Calligraphy Workshop</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="preferredDate">Preferred Date</label>
+                            <input type="date" id="preferredDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="preferredTime">Preferred Time</label>
+                            <input type="time" id="preferredTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="participants">Number of Participants</label>
+                        <input type="number" id="participants" min="1" max="10" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialNotes">Special Notes</label>
+                        <textarea id="specialNotes" placeholder="Any special requests or questions..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-reserve">
+                        <span>✨</span> Reserve My Spot
+                    </button>
+                </form>
+            </div>
+
+            <!-- Summary -->
+            <div>
+                <div class="booking-summary-card" id="summaryCard">
+                    <div class="summary-title">
+                        <span>✨</span> Booking Summary
+                    </div>
+
+                    <div class="summary-item">
+                        <span class="summary-label">Workshop</span>
+                        <span class="summary-value" id="summaryWorkshop">—</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Participant</span>
+                        <span class="summary-value" id="summaryName">—</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Date</span>
+                        <span class="summary-value" id="summaryDate">—</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Time</span>
+                        <span class="summary-value" id="summaryTime">—</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Guests</span>
+                        <span class="summary-value" id="summaryGuests">1</span>
+                    </div>
+
+                    <div class="summary-total">
+                        <span class="summary-label">Estimated Price</span>
+                        <span class="summary-value" id="summaryPrice">—</span>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h4>Creative Materials Included</h4>
+                        <p>All supplies provided</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">☕</div>
+                        <h4>Complimentary Refreshments</h4>
+                        <p>Enjoy while you create</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📸</div>
+                        <h4>Beautiful Photo Moments</h4>
+                        <p>Capture your memories</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Success Popup -->
+    <div class="popup-overlay" id="successPopup">
+        <div class="popup-modal">
+            <div class="popup-icon">🎉</div>
+            <h2>Your <span>Creative Journey</span> Begins!</h2>
+            <p>Thank you for choosing Athar. We can't wait to create something beautiful with you.</p>
+            <div class="popup-buttons">
+                <button class="popup-btn popup-btn-primary" id="bookAnotherBtn">Book Another Workshop</button>
+                <a href="index.html" class="popup-btn popup-btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('bookingForm');
+            const fullName = document.getElementById('fullName');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+            const workshop = document.getElementById('workshop');
+            const preferredDate = document.getElementById('preferredDate');
+            const preferredTime = document.getElementById('preferredTime');
+            const participants = document.getElementById('participants');
+
+            const summaryWorkshop = document.getElementById('summaryWorkshop');
+            const summaryName = document.getElementById('summaryName');
+            const summaryDate = document.getElementById('summaryDate');
+            const summaryTime = document.getElementById('summaryTime');
+            const summaryGuests = document.getElementById('summaryGuests');
+            const summaryPrice = document.getElementById('summaryPrice');
+
+            const popup = document.getElementById('successPopup');
+            const bookAnotherBtn = document.getElementById('bookAnotherBtn');
+
+            const priceMap = {
+                'Acrylic Painting': 150,
+                'Watercolor': 110,
+                'Resin Art': 150,
+                'Pottery': 180,
+                'Candle Making': 130,
+                'Calligraphy': 100
+            };
+
+            function updateSummary() {
+                summaryName.textContent = fullName.value.trim() || '—';
+                const selectedWorkshop = workshop.options[workshop.selectedIndex];
+                const workshopName = selectedWorkshop.value || '—';
+                summaryWorkshop.textContent = workshopName;
+
+                const dateValue = preferredDate.value;
+                if (dateValue) {
+                    const dateObj = new Date(dateValue + 'T00:00:00');
+                    const options = { month: 'long', day: 'numeric', year: 'numeric' };
+                    summaryDate.textContent = dateObj.toLocaleDateString('en-US', options);
+                } else {
+                    summaryDate.textContent = '—';
+                }
+
+                const timeValue = preferredTime.value;
+                if (timeValue) {
+                    const timeParts = timeValue.split(':');
+                    const hours = parseInt(timeParts[0]);
+                    const minutes = timeParts[1];
+                    const ampm = hours >= 12 ? 'PM' : 'AM';
+                    const hour12 = hours % 12 || 12;
+                    summaryTime.textContent = `${hour12}:${minutes} ${ampm}`;
+                } else {
+                    summaryTime.textContent = '—';
+                }
+
+                summaryGuests.textContent = participants.value || '1';
+                const pricePerPerson = priceMap[workshopName] || 0;
+                const numGuests = parseInt(participants.value) || 1;
+                const totalPrice = pricePerPerson * numGuests;
+
+                if (pricePerPerson > 0) {
+                    summaryPrice.textContent = `${totalPrice} SAR`;
+                } else {
+                    summaryPrice.textContent = '—';
+                }
+            }
+
+            [fullName, workshop, preferredDate, preferredTime, participants].forEach(el => {
+                el.addEventListener('input', updateSummary);
+                el.addEventListener('change', updateSummary);
+            });
+
+            updateSummary();
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const requiredFields = [fullName, email, workshop, preferredDate, preferredTime];
+                let isValid = true;
+
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        field.style.borderColor = '#b85a4a';
+                        isValid = false;
+                    } else {
+                        field.style.borderColor = '#e6dbcf';
+                    }
+                });
+
+                if (!isValid) {
+                    const firstInvalid = requiredFields.find(f => !f.value.trim());
+                    if (firstInvalid) {
+                        firstInvalid.focus();
+                        setTimeout(() => {
+                            firstInvalid.style.borderColor = '#e6dbcf';
+                        }, 3000);
+                    }
+                    return;
+                }
+
+                popup.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            function closePopup() {
+                popup.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            popup.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closePopup();
+                }
+            });
+
+            bookAnotherBtn.addEventListener('click', function() {
+                closePopup();
+                form.reset();
+                updateSummary();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && popup.classList.contains('active')) {
+                    closePopup();
+                }
+            });
+
+            const today = new Date().toISOString().split('T')[0];
+            preferredDate.setAttribute('min', today);
+        });
+    </script>
+
+</body>
+</html>
